@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass, replace
 
+from .backend import client_from_env
 from .hermes_client import HermesClient
 from .prompt import SYSTEM_PROMPT
 
@@ -36,7 +37,7 @@ def score_speech(
     client: HermesClient | None = None,
 ) -> ScoreResult:
     if client is None:
-        client = HermesClient.from_env()
+        client = client_from_env()
     if model != DEFAULT_MODEL and client.model != model:
         client = replace(client, model=model)
 
@@ -57,7 +58,8 @@ def score_speech(
         label=str(parsed["label"]),
         rationale=str(parsed["rationale"]),
         key_quotes=list(parsed.get("key_quotes", [])),
-        model=client.model,
+        # The queue backend reports the model stored with each answer.
+        model=getattr(client, "last_model", None) or client.model,
         scored_at=dt.datetime.now(dt.timezone.utc),
     )
 

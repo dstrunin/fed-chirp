@@ -36,6 +36,7 @@ from .output.email_report import AlertItem, FomcAlertItem, send_alerts
 from .scoring import speech_filter
 from .scoring.scorer import score_speech
 from .scoring.diff_notes import annotate_statement_diff
+from .scoring.queue_client import ScoringPending
 from .storage.db import Database, MarketReaction, StoredSpeech, content_hash
 from .utils.log import get_logger
 
@@ -540,6 +541,8 @@ def annotate_diffs(db_path: Path) -> None:
             )
             db.set_diff_notes(url, notes)
             log.info("annotated %s -> %d notes", url, len(notes))
+        except ScoringPending as exc:
+            log.info("diff notes queued: %s (%s)", url, exc.prompt_id)
         except Exception as exc:
             log.exception("annotate failed: %s — %s", url, exc)
     speakers = load_speakers(DEFAULT_CONFIG)
@@ -618,6 +621,9 @@ def _process_speeches(
                 title=speech.title,
                 body=speech.body,
             )
+        except ScoringPending as exc:
+            log.info("score queued: %s (%s)", speech.url, exc.prompt_id)
+            continue
         except Exception as exc:
             log.exception("score failed: %s — %s", speech.url, exc)
             continue
@@ -723,6 +729,9 @@ def _process_fomc(
                 body=doc.body,
                 doc_type=doc.doc_type,
             )
+        except ScoringPending as exc:
+            log.info("fomc score queued: %s (%s)", doc.url, exc.prompt_id)
+            continue
         except Exception as exc:
             log.exception("fomc score failed: %s — %s", doc.url, exc)
             continue
@@ -769,6 +778,8 @@ def _process_fomc(
                     )
                     db.set_diff_notes(canonical_url, notes)
                     log.info("annotated diff: %s -> %d notes", canonical_url, len(notes))
+                except ScoringPending as exc:
+                    log.info("diff notes queued: %s (%s)", canonical_url, exc.prompt_id)
                 except Exception as exc:
                     log.exception("annotate failed: %s — %s", canonical_url, exc)
 
@@ -1191,6 +1202,10 @@ def rescore(
                 title=r["title"],
                 body=r["body"],
             )
+        except ScoringPending as exc:
+            log.info("rescore queued: %s (%s)", r["url"], exc.prompt_id)
+            skipped += 1
+            continue
         except Exception as exc:
             log.exception("rescore failed: %s — %s", r["url"], exc)
             skipped += 1

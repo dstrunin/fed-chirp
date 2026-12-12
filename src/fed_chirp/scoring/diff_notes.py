@@ -12,6 +12,7 @@ import datetime as dt
 import json
 from dataclasses import replace
 
+from .backend import client_from_env
 from .hermes_client import HermesClient
 
 DEFAULT_MODEL = "gpt-6-astra"
@@ -91,7 +92,7 @@ def annotate_statement_diff(
     client: HermesClient | None = None,
 ) -> list[str]:
     if client is None:
-        client = HermesClient.from_env()
+        client = client_from_env()
     if model != DEFAULT_MODEL and client.model != model:
         client = replace(client, model=model)
 
