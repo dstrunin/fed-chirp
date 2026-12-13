@@ -563,8 +563,11 @@ class NewYorkParser(IndexHtmlParser):
 
 
 class SanFranciscoParser(IndexHtmlParser):
-    """https://www.frbsf.org/news-and-media/speeches/ — FacetWP-driven WordPress
-    listing with date as a sibling div; speech body in div.entry-content."""
+    """Mary C. Daly's own listing, https://www.frbsf.org/news-and-media/speeches/mary-c-daly/
+    (WordPress query loop: li.wp-block-post with a <time datetime>). The
+    bank-wide FacetWP listing (div.fwpl-result) is still understood, but its
+    first page fills with other Fed speeches, so Daly can drop off it
+    entirely. Speech body in div.entry-content."""
 
     BODY_SELECTOR = "div.entry-content"
 
@@ -573,7 +576,7 @@ class SanFranciscoParser(IndexHtmlParser):
     ) -> list[SpeechRef]:
         refs: list[SpeechRef] = []
         seen: set[str] = set()
-        for result in soup.select("div.fwpl-result"):
+        for result in soup.select("div.fwpl-result, li.wp-block-post"):
             a = result.find("a", href=True)
             if a is None:
                 continue
@@ -584,7 +587,10 @@ class SanFranciscoParser(IndexHtmlParser):
             # Date lives in a sibling div without a stable class — find any
             # text within the result that parses as a long date.
             pub: dt.date | None = None
-            for div in result.find_all(["div", "span"]):
+            stamp = result.find("time", attrs={"datetime": True})
+            if stamp is not None:
+                pub = _parse_iso_date(stamp["datetime"][:10])
+            for div in ([] if pub else result.find_all(["div", "span"])):
                 d = _parse_long_date_text(div.get_text(" ", strip=True))
                 if d:
                     pub = d
