@@ -33,6 +33,19 @@ class Speaker:
     source: str = "frb_board"       # "frb_board" | "fomc" | "regional_rss_html" | "regional_html" | "regional_js"
     index_url: str | None = None    # listing-page URL for non-RSS regionals
     tenure_start: dt.date | None = None  # drop discovered speeches dated before this
+    tenure_end: dt.date | None = None    # last day in office; None while serving
+
+    def is_current(self, on: dt.date) -> bool:
+        """True if the speaker holds the post on `on` (history is kept either way)."""
+        if self.tenure_start is not None and on < self.tenure_start:
+            return False
+        return self.tenure_end is None or on <= self.tenure_end
+
+    def in_tenure(self, d: dt.date) -> bool:
+        """True if a speech dated `d` falls inside this speaker's time in the post."""
+        if self.tenure_start is not None and d < self.tenure_start:
+            return False
+        return self.tenure_end is None or d <= self.tenure_end
 
 
 @dataclass
@@ -70,9 +83,17 @@ def load_speakers(config_path: str | Path) -> list[Speaker]:
             source=s.get("source", "frb_board"),
             index_url=s.get("index_url"),
             tenure_start=_coerce_date(s.get("tenure_start")),
+            tenure_end=_coerce_date(s.get("tenure_end")),
         )
         for s in raw["speakers"]
     ]
+
+
+def current_speakers(speakers: list[Speaker], on: dt.date) -> list[Speaker]:
+    """Speakers in office on `on`. Departed speakers stay in the config so their
+    stored history keeps its name, but drop out of coverage checks and the
+    current-committee views."""
+    return [sp for sp in speakers if sp.is_current(on)]
 
 
 def _coerce_date(v) -> dt.date | None:
@@ -126,6 +147,8 @@ def _discover_frb_board(
             if pub is None:
                 continue
             if since and pub < since:
+                continue
+            if not speaker.in_tenure(pub):
                 continue
             refs.append(
                 SpeechRef(

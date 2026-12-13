@@ -12,13 +12,38 @@
 #   regional_html       — scrape listing page + server-rendered HTML
 #   regional_js         — same, but listing page requires headless Chromium
 #   fomc                — synthetic; FOMC docs use fetchers/fomc.py
+#
+# `tenure_start` / `tenure_end` bound the dates a speaker held the post.
+# When someone leaves, set tenure_end and keep the entry: their stored
+# speeches keep their name, while coverage checks and the current-committee
+# view use only people in office today. Discovery drops speeches dated
+# outside the tenure, so a bank feed that carries on under a successor isn't
+# credited to the person who left.
+#
+# Roster checked against federalreserve.gov (Board members, Board membership
+# history, FOMC members) and each bank's site on 2026-12-13.
 
 speakers:
   # ---- Federal Reserve Board governors (Washington, D.C.) ----
 
+  # Chair since 2026-05-22 (took the seat Miran resigned; term to 2040).
+  # The per-speaker feed also carries his 2006-2011 governor speeches, which
+  # tenure_start keeps out.
+  - key: warsh
+    name: Kevin M. Warsh
+    role: Chair
+    region: Board
+    source: frb_board
+    rss: https://www.federalreserve.gov/feeds/s_t_warsh.xml
+    aliases: ["warsh"]
+    tenure_start: 2026-05-22
+
+  # Chair 2018-02-05 to 2026-05-22; still a governor (term to 2028-01-31).
+  # Press conferences after 2026-05-22 are credited to the new Chair
+  # (fetchers/fomc.py CHAIRS).
   - key: powell
     name: Jerome H. Powell
-    role: Chair
+    role: Governor
     region: Board
     source: frb_board
     rss: https://www.federalreserve.gov/feeds/s_t_powell.xml
@@ -63,6 +88,7 @@ speakers:
     source: frb_board
     rss: https://www.federalreserve.gov/feeds/s_t_miran.xml
     aliases: ["miran"]
+    tenure_end: 2026-05-21   # resigned (Board membership history)
 
   - key: waller
     name: Christopher J. Waller
@@ -100,6 +126,20 @@ speakers:
     rss: https://www.atlantafed.org/rss/speechindex
     aliases: []
     tenure_start: 2017-06-05
+    tenure_end: 2026-02-28   # retired (atlantafed.org biography)
+
+  # Interim president while the bank searches for a permanent one; also First
+  # Vice President. Same bank feed as Bostic; tenure dates split it. As of
+  # 2026-12-13 she had no entries in that feed: she publishes quarterly
+  # "Messages from the President" essays, which this tracker doesn't read.
+  - key: atlanta_venable
+    name: Cheryl L. Venable
+    role: Interim President
+    region: Atlanta
+    source: regional_rss_html
+    rss: https://www.atlantafed.org/rss/speechindex
+    aliases: []
+    tenure_start: 2026-03-01
 
   - key: richmond_barkin
     name: Thomas I. Barkin

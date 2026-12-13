@@ -723,21 +723,40 @@ class ChicagoParser(_LargestPSelector):
         return refs
 
 
+# Opening words of the Cleveland Fed's "About Us" menu blurb. If a parsed body
+# starts with this, the parser read the site menu instead of the speech.
+_CLEVELAND_MENU_TEXT = "We serve the American people as part of the US central bank"
+
+
 class ClevelandParser(JsIndexParser):
     """Cleveland: speech listing on /collections/speeches (JS-rendered),
-    detail pages have releaseDate meta + content under div.component-content.
+    detail pages have releaseDate meta + the speech text in
+    div.component.rich-text inside <main>.
+
+    Every page also carries a mega-menu built from div.component-content
+    blocks. For short pages (vote statements, brief remarks) the menu has
+    more <p> tags than the speech, so "largest component-content" picked the
+    menu. Read the rich-text blocks in <main> instead.
     """
-    BODY_SELECTOR = "div.component-content"
+    BODY_SELECTOR = "div.rich-text"
 
     def _parse_body(self, soup: BeautifulSoup, ref: SpeechRef) -> _BodyParse:
-        # Pick the component-content div with the most paragraphs.
-        node = _largest_paragraph_node(soup, "div.component-content")
-        if node is None:
-            raise ValueError(f"No 'div.component-content' at {ref.url}")
+        scope = soup.find("main") or soup
+        blocks = [
+            n for n in scope.select("div.rich-text")
+            if n.find_parent("div", class_="rich-text") is None
+        ]
+        body = "\n\n".join(
+            t for t in (extract_paragraphs(n) for n in blocks) if t.strip()
+        )
+        if not body.strip():
+            raise ValueError(f"No speech text (div.rich-text) at {ref.url}")
+        if body.lstrip().startswith(_CLEVELAND_MENU_TEXT):
+            raise ValueError(f"Parsed site menu instead of speech at {ref.url}")
         return _BodyParse(
             date=_extract_meta_date(soup) or ref.pub_date,
             title=_extract_title(soup) or ref.title,
-            body=extract_paragraphs(node),
+            body=body,
         )
 
     def _parse_index(
@@ -1029,6 +1048,8 @@ class MinneapolisParser(JsIndexParser):
 PARSERS: dict[str, BankParser] = {
     # Group A — RSS + HTML
     "atlanta_bostic":     AtlantaParser(),
+    # Same feed; tenure dates in speakers.yaml split it between the two.
+    "atlanta_venable":    AtlantaParser(),
     "richmond_barkin":    RichmondParser(),
     # Group B — server-rendered HTML index
     "boston_collins":     BostonParser(),
@@ -1069,8 +1090,9 @@ def discover_regional(
         # listings often expose the entire historical archive (Boston shows
         # Rosengren back to 2007; Richmond exposes Broaddus/Lacker URLs);
         # without this filter those get attributed to the current president.
-        if sp.tenure_start is not None:
-            sp_refs = [r for r in sp_refs if r.pub_date >= sp.tenure_start]
+        # tenure_end does the same at the other end: when a president leaves,
+        # the bank's feed carries on with the successor's speeches.
+        sp_refs = [r for r in sp_refs if sp.in_tenure(r.pub_date)]
         refs.extend(sp_refs)
     return refs
 

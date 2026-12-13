@@ -34,9 +34,24 @@ DOC_STATEMENT = "fomc_statement"
 DOC_MINUTES = "fomc_minutes"
 DOC_PRESSER = "fomc_presser"
 
-# Speaker keys used for the synthetic 'fomc' speaker and Powell pressers.
+# Speaker keys used for the synthetic 'fomc' speaker and the Chair's pressers.
 FOMC_SPEAKER_KEY = "fomc"
 POWELL_SPEAKER_KEY = "powell"
+
+# Who chaired the press conference, by the date they took office as Chair
+# (newest first). Source: the Board's own biography pages.
+CHAIRS: tuple[tuple[dt.date, str], ...] = (
+    (dt.date(2026, 5, 22), "warsh"),
+    (dt.date(2018, 2, 5), POWELL_SPEAKER_KEY),
+)
+
+
+def chair_key_on(d: dt.date) -> str:
+    """Speaker key of the Fed Chair on date `d` (used to credit pressers)."""
+    for start, key in CHAIRS:
+        if d >= start:
+            return key
+    return POWELL_SPEAKER_KEY
 
 
 @dataclass
@@ -111,7 +126,7 @@ def discover(since: dt.date | None = None) -> list[FomcRef]:
             FomcRef(
                 url=presser_url,
                 doc_type=DOC_PRESSER,
-                speaker_key=POWELL_SPEAKER_KEY,
+                speaker_key=chair_key_on(meeting_date),
                 pub_date=meeting_date,
                 title=f"Press Conference Transcript ({meeting_date.isoformat()})",
             )

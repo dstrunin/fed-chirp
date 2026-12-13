@@ -42,6 +42,7 @@ _REGION_GROUP: dict[str, str] = {
     # Board (7)
     "powell": "Board", "jefferson": "Board", "bowman": "Board",
     "barr": "Board", "cook": "Board", "miran": "Board", "waller": "Board",
+    "warsh": "Board",
     # East coast (4)
     "ny_williams": "East coast", "boston_collins": "East coast",
     "philly_paulson": "East coast", "richmond_barkin": "East coast",
@@ -51,17 +52,18 @@ _REGION_GROUP: dict[str, str] = {
     # West (2)
     "sf_daly": "West", "dallas_logan": "West",
     # South (2)
-    "atlanta_bostic": "South", "stl_musalem": "South",
+    "atlanta_bostic": "South", "atlanta_venable": "South", "stl_musalem": "South",
 }
 
 # Region short labels shown on speaker card top-right
 _REGION_SHORT: dict[str, str] = {
     "powell": "FRB", "jefferson": "FRB", "bowman": "FRB", "barr": "FRB",
-    "cook": "FRB", "miran": "FRB", "waller": "FRB",
+    "cook": "FRB", "miran": "FRB", "waller": "FRB", "warsh": "FRB",
     "ny_williams": "NY", "boston_collins": "BOS", "philly_paulson": "PHI",
     "richmond_barkin": "RIC", "cleveland_hammack": "CLE",
     "chicago_goolsbee": "CHI", "mpls_kashkari": "MPLS", "kc_schmid": "KC",
     "sf_daly": "SF", "dallas_logan": "DAL", "atlanta_bostic": "ATL",
+    "atlanta_venable": "ATL",
     "stl_musalem": "STL",
 }
 
@@ -355,7 +357,12 @@ def render(
     fomc_scores = [s for s in scores if s.doc_type != "speech"]
 
 
-    governor_speakers = [sp for sp in speakers if sp.key != FOMC_SPEAKER_KEY]
+    # Current office-holders drive the headline count and the committee view;
+    # departed speakers stay in speakers_by_key so their past speeches keep
+    # their names in the feeds.
+    today = dt.date.today()
+    governor_speakers = [sp for sp in speakers
+                         if sp.key != FOMC_SPEAKER_KEY and sp.is_current(today)]
     speakers_by_key = {sp.key: sp for sp in speakers}
     meetings = _group_by_meeting(fomc_scores)
     if fomc_health is not None:

@@ -122,10 +122,11 @@ def scan(
 
     if summary_file is not None:
         new_scores = db.scores_since(run_start)
-        governor_speakers = [
-            sp for sp in speakers if sp.key != fomc_fetch.FOMC_SPEAKER_KEY
-        ]
         today = dt.date.today()
+        governor_speakers = [
+            sp for sp in speakers
+            if sp.key != fomc_fetch.FOMC_SPEAKER_KEY and sp.is_current(today)
+        ]
         stale = health.find_stale(governor_speakers, db.last_speech_dates(), today)
         summary_md = _build_scan_summary(
             run_start=run_start,
@@ -819,8 +820,9 @@ def _regenerate_dashboard(speakers: list[Speaker], db: Database, *,
     scores = db.all_scores()
     ctx = _build_futures_context(db)
     reactions = db.get_market_reactions()
-    governor_speakers = [sp for sp in speakers if sp.key != fomc_fetch.FOMC_SPEAKER_KEY]
     today = dt.date.today()
+    governor_speakers = [sp for sp in speakers
+                         if sp.key != fomc_fetch.FOMC_SPEAKER_KEY and sp.is_current(today)]
     stale = health.find_stale(governor_speakers, db.last_speech_dates(), today)
     for s in stale:
         if s.last_speech_date is None:
@@ -1040,9 +1042,18 @@ def _resolve_speaker_from_url(url: str, speakers: list[Speaker]) -> Speaker | No
                 return sp
 
     by_key = {sp.key: sp for sp in speakers}
+    today = dt.date.today()
     for host, key in _REGIONAL_HOSTS.items():
         if host in lower:
-            return by_key.get(key)
+            mapped = by_key.get(key)
+            if mapped is None or mapped.is_current(today):
+                return mapped
+            # The bank's president changed: credit the person in office now.
+            for sp in speakers:
+                if sp.region == mapped.region and sp.source == mapped.source \
+                        and sp.is_current(today):
+                    return sp
+            return mapped
     return None
 
 
@@ -1058,7 +1069,7 @@ def _fomc_ref_from_url(url: str) -> fomc_fetch.FomcRef:
         d = dt.date(int(ymd[:4]), int(ymd[4:6]), int(ymd[6:8]))
         return fomc_fetch.FomcRef(
             url=url, doc_type=fomc_fetch.DOC_PRESSER,
-            speaker_key=fomc_fetch.POWELL_SPEAKER_KEY,
+            speaker_key=fomc_fetch.chair_key_on(d),
             pub_date=d, title=f"Press Conference Transcript ({d.isoformat()})",
         )
 
@@ -1116,7 +1127,8 @@ def health_cmd(threshold_days: int, config: Path, db_path: Path) -> None:
     are intentionally excluded). Use this to spot which case is which.
     """
     speakers = load_speakers(config)
-    governors = [sp for sp in speakers if sp.key != fomc_fetch.FOMC_SPEAKER_KEY]
+    governors = [sp for sp in speakers
+                 if sp.key != fomc_fetch.FOMC_SPEAKER_KEY and sp.is_current(dt.date.today())]
     db = Database(db_path)
     stale = health.find_stale(
         governors, db.last_speech_dates(), dt.date.today(),
