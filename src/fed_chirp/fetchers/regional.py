@@ -169,12 +169,20 @@ class PlaywrightContext:
         # Prefer system Chrome over bundled chromium-headless-shell — some
         # Fed CDN configs (notably St. Louis) reject the headless-shell user
         # agent / TLS fingerprint with HTTP/2 protocol errors.
+        # Where Chrome isn't installed (e.g. a Linux cloud container), the
+        # full Playwright Chromium build in new-headless mode is the next best
+        # match; St. Louis still rejects the bare headless shell.
         try:
             self._browser = self._pw.chromium.launch(
                 channel="chrome", headless=True
             )
         except Exception:
-            self._browser = self._pw.chromium.launch(headless=True)
+            try:
+                self._browser = self._pw.chromium.launch(
+                    channel="chromium", headless=True
+                )
+            except Exception:
+                self._browser = self._pw.chromium.launch(headless=True)
         ctx = self._browser.new_context(
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                       "AppleWebKit/537.36 (KHTML, like Gecko) "
