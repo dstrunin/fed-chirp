@@ -248,8 +248,23 @@ def test_refetched_body_without_the_quotes_is_refused(tmp_path):
     with pytest.raises(ScoringPending) as info:
         score(client)
     ScoringQueue(tmp_path).submit(info.value.prompt_id, GOOD, model="claude-duet")
+    other = " ".join(["An entirely different text about payments."] * (len(BODY) // 44 + 1))
     with pytest.raises(QueueError, match="verbatim"):
-        score(client, body="An entirely different text about payments.")
+        score(client, body=other[: len(BODY)])
+
+
+def test_answer_for_a_much_different_body_is_not_reused(tmp_path):
+    # An answer given when the page was misread (e.g. the site menu) must not
+    # be reused once the parser reads the real, much longer speech.
+    client = QueueClient(tmp_path)
+    menu = "We serve the American people as part of the US central bank. " * 8
+    with pytest.raises(ScoringPending) as info:
+        score(client, body=menu)
+    excluded = {"score": None, "label": "excluded",
+                "rationale": "Site navigation text, not a speech.", "key_quotes": []}
+    ScoringQueue(tmp_path).submit(info.value.prompt_id, excluded, model="claude-duet")
+    with pytest.raises(ScoringPending):
+        score(client, body=BODY * 6)
 
 
 def test_document_key_and_body_helpers():

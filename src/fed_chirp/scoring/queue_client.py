@@ -92,6 +92,19 @@ def document_key(prompt: str) -> str:
     return hashlib.sha256(f"{kind}\n{header}".encode("utf-8")).hexdigest()[:32]
 
 
+def _body_chars(prompt: str) -> int:
+    return len(document_body(prompt).strip())
+
+
+def _similar_size(stored: int | None, current: int | None) -> bool:
+    """A fallback answer is reused only if the body it was given is about the
+    same size as the body now. Answers saved before this check have no size
+    and are still reused."""
+    if stored is None or current is None:
+        return True
+    return abs(stored - current) <= max(200, stored // 4)
+
+
 def document_body(prompt: str) -> str:
     """The fetched document text inside a score prompt (after the --- line)."""
     tail = prompt.split(_SCORE_MARKER, 1)[1]
@@ -279,6 +292,8 @@ class ScoringQueue:
             "model": model,
             "answered_at": _now(),
             "result": clean,
+            **({"body_chars": _body_chars(item["prompt"])}
+               if item["kind"] == KIND_SCORE else {}),
         })
         (self.pending_dir / f"{pid}.json").unlink()
         return path
@@ -288,11 +303,17 @@ class ScoringQueue:
         if exact.exists():
             return json.loads(exact.read_text(encoding="utf-8"))
         key = document_key(prompt)
+        cur_chars = _body_chars(prompt) if prompt_kind(prompt) == KIND_SCORE else None
         matches = []
         for p in self.answers_dir.glob("*.json"):
             data = json.loads(p.read_text(encoding="utf-8"))
-            if data.get("document_key") == key:
-                matches.append(data)
+            if data.get("document_key") != key:
+                continue
+            if not _similar_size(data.get("body_chars"), cur_chars):
+                # Same header but a very different body: the page was read
+                # differently (e.g. a parser fix). Ask again.
+                continue
+            matches.append(data)
         if not matches:
             return None
         return max(matches, key=lambda d: d.get("answered_at", ""))
