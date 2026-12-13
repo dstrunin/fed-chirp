@@ -1,0 +1,13 @@
+{
+  "id": "eb07c4601402771024c320af23dbb736",
+  "kind": "score",
+  "document_key": "f3c92971839f245e17a4a6e8fd2623b0",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses deploying AI across Federal Reserve Bank operations, including shared infrastructure, employee tools, coding assistants, risk controls, and workforce training, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

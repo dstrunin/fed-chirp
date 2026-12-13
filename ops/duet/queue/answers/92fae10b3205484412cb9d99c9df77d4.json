@@ -1,0 +1,13 @@
+{
+  "id": "92fae10b3205484412cb9d99c9df77d4",
+  "kind": "score",
+  "document_key": "3eac5105da8504db3fca96463fb55a10",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on the Federal Reserve’s decentralized structure, institutional independence, regional public engagement, and operational consolidation, without substantively discussing the current macroeconomic outlook or monetary-policy stance.",
+    "key_quotes": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "e81fe12fddf3633346c2736cb69e1e7a",
+  "kind": "score",
+  "document_key": "18f25c6620beee5d073936e75231e887",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The remarks discuss stablecoin regulation under the GENIUS Act, reserve quality, run risks, and safeguards against illicit finance, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

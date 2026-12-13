@@ -1,0 +1,13 @@
+{
+  "id": "73925e535d9749df47bf9a7988e824bf",
+  "kind": "score",
+  "document_key": "758bbb1a89816237a62184a3ba53c607",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These memorial remarks celebrate John Leahy’s life and academic contributions to monetary-policy theory and transmission, explicitly avoiding economic conditions, the outlook, and current policy perspectives.",
+    "key_quotes": []
+  }
+}

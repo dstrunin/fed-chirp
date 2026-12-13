@@ -1,0 +1,13 @@
+{
+  "id": "75bb6c3433df12cd1a847c34aa5bbaa4",
+  "kind": "score",
+  "document_key": "5a003d37bfda93c999d83f1db0faa6e2",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These welcoming remarks focus on technological innovation, payments infrastructure, financial inclusion, and financial-system resilience, with only general references to employment and inflation and no meaningful discussion of the monetary-policy stance or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

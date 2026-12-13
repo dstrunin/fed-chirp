@@ -1,0 +1,19 @@
+{
+  "id": "4a33d5043218f6158d7e93454e7f0523",
+  "kind": "score",
+  "document_key": "f8a4cced9d1b9b49edab0fdb517d9ae2",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T16:27:00+00:00",
+  "result": {
+    "score": 1.2,
+    "label": "hawkish",
+    "rationale": "Warsh judges labor markets consistent with full employment and financial conditions not restrictive, and says the Fed's predominant focus should be on still-elevated inflation. He sets a demanding standard of clear and fast progress before easing, otherwise the Fed has work to do, while declining to commit to a specific decision.",
+    "key_quotes": [
+      "I would be hard pressed to describe broad financial conditions as restrictive",
+      "So the Fed's predominant focus right now should be on prices.",
+      "Otherwise, we have work to do.",
+      "Credit and loan markets are showing few signs of policy restraint."
+    ]
+  },
+  "body_chars": 27218
+}

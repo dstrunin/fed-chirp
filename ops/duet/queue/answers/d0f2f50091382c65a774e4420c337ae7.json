@@ -1,0 +1,13 @@
+{
+  "id": "d0f2f50091382c65a774e4420c337ae7",
+  "kind": "score",
+  "document_key": "72b5650521936f6647c003e69e39e56b",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on centralizing and standardizing Reserve Bank operations, changing operational governance, and preserving regional independence, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

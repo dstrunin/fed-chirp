@@ -1,0 +1,14 @@
+# Documents that fail on every run for a known reason. The source check
+# reports these as "known" instead of failing. One URL per line; keep the
+# reason on the comment line above it. Remove a line once it's fixed.
+
+# Atlanta Fed: video-only events; YouTube sends this browser to Google's
+# bot check (www.google.com is not allowed). No transcript exists elsewhere.
+https://www.youtube.com/live/izmOhgLd_b4
+https://www.youtube.com/live/Siksq0XmGHY
+
+# Boston Fed: old conversation/remarks pages with no speech PDF (2023-2024).
+https://www.bostonfed.org/news-and-events/speeches/2024/a-conversation-with-susan-m-collins-and-the-boston-foundations-lee-pelton.aspx
+https://www.bostonfed.org/news-and-events/speeches/2024/remarks-for-the-national-association-of-corporate-directors-new-england-chapter.aspx
+https://www.bostonfed.org/news-and-events/speeches/2024/remarks-to-the-retail-industry-leaders-association.aspx
+https://www.bostonfed.org/news-and-events/speeches/2023/remarks-at-the-womens-leadership-conference-with-the-vermont-bankers-association.aspx

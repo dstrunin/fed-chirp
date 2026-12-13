@@ -1,0 +1,13 @@
+{
+  "id": "bd28caf764ca0c023a45ac7a6274817c",
+  "kind": "score",
+  "document_key": "c1351e0cec77e35e21df6d32108bc2ba",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The remarks focus on community-bank cybersecurity, cyber resilience, responsible AI adoption, and risk-based IT supervision, without discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

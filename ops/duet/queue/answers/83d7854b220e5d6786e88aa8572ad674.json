@@ -1,0 +1,13 @@
+{
+  "id": "83d7854b220e5d6786e88aa8572ad674",
+  "kind": "score",
+  "document_key": "652aefe1992e7f4b985741f2496f2863",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech examines wealth and income inequality, labor’s share of income, and AI’s potential effects on worker displacement and market concentration, without connecting these structural issues to monetary-policy stance or the interest-rate path.",
+    "key_quotes": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "4a5db3648664a7df2f61e5dd3eb723fe",
+  "kind": "score",
+  "document_key": "646d4e81e41d648c04d8b55fb8d7f4be",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on reserve demand, liquidity regulations and facilities, and operational approaches to reducing the Fed’s balance sheet within an ample-reserves framework, without meaningfully discussing the monetary-policy stance or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

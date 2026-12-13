@@ -1,0 +1,13 @@
+{
+  "id": "53fffb982c70479be9188465942886a8",
+  "kind": "score",
+  "document_key": "fec3c8a6f33f2e6b29921c7431e83415",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These welcoming remarks focus on stablecoins, digital financial infrastructure, and their implications for the U.S. dollar's international role, without meaningfully discussing monetary-policy stance, the rate path, or the inflation and labor-market outlook.",
+    "key_quotes": []
+  }
+}

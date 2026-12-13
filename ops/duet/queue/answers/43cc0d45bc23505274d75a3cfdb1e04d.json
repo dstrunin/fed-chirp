@@ -1,0 +1,13 @@
+{
+  "id": "43cc0d45bc23505274d75a3cfdb1e04d",
+  "kind": "score",
+  "document_key": "841792d5313c4c50838a8c2608d48385",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These ceremonial opening remarks welcome College Fed Challenge finalists and explain the FOMC’s deliberation and communication processes without expressing a policy stance or assessing the current economic outlook.",
+    "key_quotes": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "9cd3b1336a7b2f959beda91af3ca62b6",
+  "kind": "score",
+  "document_key": "a9a68d020dd7929ba379dd8d30ef89bb",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on financial inclusion, responsible AI adoption by banks, and proportionate regulation and supervision, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

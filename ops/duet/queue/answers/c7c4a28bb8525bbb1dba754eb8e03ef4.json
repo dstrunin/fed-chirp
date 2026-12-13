@@ -1,0 +1,13 @@
+{
+  "id": "c7c4a28bb8525bbb1dba754eb8e03ef4",
+  "kind": "score",
+  "document_key": "1648b36e29275e9ec82228133e0a9214",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on AI in cross-border payments and agentic commerce, including cybersecurity, authentication, liability, fraud, and interoperability, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

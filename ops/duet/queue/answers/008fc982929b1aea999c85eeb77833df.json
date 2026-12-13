@@ -1,0 +1,18 @@
+{
+  "id": "008fc982929b1aea999c85eeb77833df",
+  "kind": "score",
+  "document_key": "22669401a762660a83af2567825a6323",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:11:41+00:00",
+  "result": {
+    "score": 1.2,
+    "label": "hawkish",
+    "rationale": "Williams says inflation is too high and proving persistent, that risks to price stability are tilted up while risks to employment have eased, and that more action over time is needed to get inflation back to 2 percent. He stops short of explicitly calling for a rate hike, so the stance is hawkish-leaning rather than strongly hawkish.",
+    "key_quotes": [
+      "But inflation is simply too high.",
+      "the risk to maximum employment is dialed down, but the risk to achieving price stability is dialed up",
+      "We must take actions over time that will ensure that we get inflation back to our 2 percent goal",
+      "There is still work to do to get that done."
+    ]
+  }
+}

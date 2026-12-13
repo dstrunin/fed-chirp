@@ -1,0 +1,13 @@
+{
+  "id": "e613c4fe1e114cbe10066b696e05f5d3",
+  "kind": "score",
+  "document_key": "0d820f5a9bd89693166002d1090aa5d3",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech concerns monetary-policy implementation mechanics, reserve provision, bank liquidity regulation, and payment-system resilience rather than the appropriate policy stance, rate path, or inflation and employment outlook.",
+    "key_quotes": []
+  }
+}

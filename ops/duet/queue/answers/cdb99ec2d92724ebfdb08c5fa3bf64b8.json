@@ -1,0 +1,13 @@
+{
+  "id": "cdb99ec2d92724ebfdb08c5fa3bf64b8",
+  "kind": "score",
+  "document_key": "568718375b6d9ac4a1d25b6e7b9ec341",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on financial stability monitoring, scenario analysis, systemic resilience, and crisis interventions, without meaningfully discussing the monetary-policy stance, rate path, or current inflation, labor-market, or broader macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

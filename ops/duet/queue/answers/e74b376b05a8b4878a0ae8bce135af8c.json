@@ -1,0 +1,13 @@
+{
+  "id": "e74b376b05a8b4878a0ae8bce135af8c",
+  "kind": "score",
+  "document_key": "39c18e0cb9d668930fcb3562d079c4ef",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses discount window operational modernization, collateral management, and Treasury market resilience, without meaningfully addressing the monetary policy stance, rate outlook, inflation, or employment.",
+    "key_quotes": []
+  }
+}

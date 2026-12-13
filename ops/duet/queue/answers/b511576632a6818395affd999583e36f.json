@@ -1,0 +1,15 @@
+{
+  "id": "b511576632a6818395affd999583e36f",
+  "kind": "diff_notes",
+  "document_key": "a5f2c3279305bc2e7c04dea25b27e761",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:14:53+00:00",
+  "result": {
+    "notes": [
+      "**'maintain' → 'raise' the target range** to 4 to 4-1/4 percent: a quarter-point hike after a hold in October — *clearly more hawkish*.",
+      "**'The accumulation of more information will help the Committee determine the policy stance' → 'Today's policy action will help support a timely return'** of inflation to 2 percent: the wait-and-see line is replaced by action — *more hawkish*.",
+      "**Vote went from 10-2 to 12-0**: Cook and Hammack, who dissented in October in favor of a hike, got their move and the committee is now unified — *more hawkish, less internal disagreement*.",
+      "**Growth, labor market and 'Inflation remains elevated' language unchanged**: the outlook description did not shift, so the hike reflects resolve rather than new data — *no change in assessment*."
+    ]
+  }
+}

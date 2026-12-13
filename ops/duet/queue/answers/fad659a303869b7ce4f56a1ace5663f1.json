@@ -1,0 +1,13 @@
+{
+  "id": "fad659a303869b7ce4f56a1ace5663f1",
+  "kind": "score",
+  "document_key": "b7eb6bd992cbc12dcd8d99d12266a297",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech advocates modernizing Federal Reserve operations through centralized support functions, standardized systems, and governance reform, without meaningfully discussing the monetary-policy stance, rate path, or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

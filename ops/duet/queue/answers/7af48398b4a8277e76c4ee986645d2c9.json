@@ -1,0 +1,18 @@
+{
+  "id": "7af48398b4a8277e76c4ee986645d2c9",
+  "kind": "score",
+  "document_key": "2864407b70dfed39f0de7ce705ae5b16",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:11:56+00:00",
+  "result": {
+    "score": 1.5,
+    "label": "hawkish",
+    "rationale": "Warsh presents the unanimous quarter-point hike as removing a second dose of accommodation, says inflation is too high while the labor market is near full employment, and declines to call overall financial conditions tight. He commits to applying the same standard for further action at the next meeting and offers no easing bias, though he stops short of promising another hike.",
+    "key_quotes": [
+      "The trends going into today’s meeting showed that further action was needed.",
+      "I would be hard-pressed to characterize overall financial conditions as tight",
+      "We think it's too high and we're prepared to do what we have about it.",
+      "Inflation's too high and our job is to get it down."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "47173a1b1c76d9607b29ede57966282e",
+  "kind": "score",
+  "document_key": "91650441032cb3562ebcc0ae77f0bba3",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on modernizing bank regulation and supervision, including community-bank requirements, supervisory ratings, and organizational accountability, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

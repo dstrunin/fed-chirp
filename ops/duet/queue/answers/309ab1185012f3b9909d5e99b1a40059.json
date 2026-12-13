@@ -1,0 +1,14 @@
+{
+  "id": "309ab1185012f3b9909d5e99b1a40059",
+  "kind": "score",
+  "document_key": "50cb62c02a1778340411616d5cb1917b",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T18:16:03+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech is about the Federal Reserve's structure, regional representation, independence and accountability, not the policy stance or the economic outlook.",
+    "key_quotes": []
+  },
+  "body_chars": 15087
+}

@@ -1,0 +1,13 @@
+{
+  "id": "2a70c812eb14f1eb3a4945be8b90ed9f",
+  "kind": "score",
+  "document_key": "241bb4fdcf1cb7056355ad900ea5309f",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses FRED’s role in distributing reliable economic data and its adaptation to AI, including the FRED MCP Connector, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

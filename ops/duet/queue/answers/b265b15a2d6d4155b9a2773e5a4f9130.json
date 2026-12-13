@@ -1,0 +1,13 @@
+{
+  "id": "b265b15a2d6d4155b9a2773e5a4f9130",
+  "kind": "score",
+  "document_key": "b5ae324a29410f36c34a62ac72080009",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on AI-related financial stability risks, data-center financing, algorithmic trading, cybersecurity, and consumer protection; its conditional discussion of growth effects does not meaningfully address the monetary-policy stance or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

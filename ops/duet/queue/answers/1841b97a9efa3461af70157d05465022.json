@@ -1,0 +1,13 @@
+{
+  "id": "1841b97a9efa3461af70157d05465022",
+  "kind": "score",
+  "document_key": "f24b32d66bbaf50ffdb4de2d08845014",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech argues against weakening bank capital and liquidity requirements, supervision, and consumer protections, focusing on financial stability risks rather than monetary-policy stance or the interest-rate path.",
+    "key_quotes": []
+  }
+}

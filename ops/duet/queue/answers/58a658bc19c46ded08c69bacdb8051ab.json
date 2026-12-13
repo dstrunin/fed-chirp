@@ -1,0 +1,18 @@
+{
+  "id": "58a658bc19c46ded08c69bacdb8051ab",
+  "kind": "score",
+  "document_key": "04782091eb775fb9700873e59fe91427",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:11:31+00:00",
+  "result": {
+    "score": 1.8,
+    "label": "hawkish",
+    "rationale": "The Committee raised the federal funds rate by a quarter point, unanimously, and framed the hike as needed for a timely return of inflation to 2 percent. The statement stresses strong growth, a steady labor market and elevated inflation, with no mention of downside risks or scope for easing.",
+    "key_quotes": [
+      "raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent",
+      "Inflation remains elevated.",
+      "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+      "The Committee will deliver price stability."
+    ]
+  }
+}

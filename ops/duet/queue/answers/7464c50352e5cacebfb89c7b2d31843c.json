@@ -1,0 +1,13 @@
+{
+  "id": "7464c50352e5cacebfb89c7b2d31843c",
+  "kind": "score",
+  "document_key": "9800eea3479b4a0ca17984f0b04e3840",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses financial asset tokenization, its operational benefits and financial-stability risks, and the Fed's role in supporting responsible innovation, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

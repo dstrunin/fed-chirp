@@ -1,0 +1,13 @@
+{
+  "id": "ce5d63e6d1dc57012601806e3c361cc9",
+  "kind": "score",
+  "document_key": "b24c9b96245630f0e52f0ee9cc80c936",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These welcome remarks discuss migration research, the Dallas Fed’s regional expertise and the value of independent research in policymaking, without meaningfully assessing the current macroeconomic outlook or advocating a monetary-policy stance or rate path.",
+    "key_quotes": []
+  }
+}

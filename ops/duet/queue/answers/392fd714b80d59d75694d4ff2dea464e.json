@@ -1,0 +1,13 @@
+{
+  "id": "392fd714b80d59d75694d4ff2dea464e",
+  "kind": "score",
+  "document_key": "3f5fc76bcf174209a737f98f3bd07666",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses Treasury and repo market structure and the Federal Reserve’s monetary policy implementation tools, including ample reserves, reverse repos, and standing repo operations, without meaningfully addressing the policy stance, rate path, inflation outlook, or labor market.",
+    "key_quotes": []
+  }
+}

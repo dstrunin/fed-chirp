@@ -1,0 +1,13 @@
+{
+  "id": "811ee5f06f64edbfdd4aa57699fc27c9",
+  "kind": "score",
+  "document_key": "102b4e18d2662af89b5aa3a911a8e27e",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on measuring household financial health, financial inclusion, consumer protection, and data-driven product design, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

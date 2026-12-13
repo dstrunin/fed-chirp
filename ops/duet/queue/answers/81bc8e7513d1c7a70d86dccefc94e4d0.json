@@ -1,0 +1,13 @@
+{
+  "id": "81bc8e7513d1c7a70d86dccefc94e4d0",
+  "kind": "score",
+  "document_key": "dd19a5255a6d2b3d1595e572f09ef7a3",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech addresses tokenization, competition, trust, and settlement infrastructure in payment systems without meaningfully discussing monetary-policy stance, the rate path, inflation, employment, or the broader macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

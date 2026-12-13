@@ -1,0 +1,13 @@
+{
+  "id": "33f4897653e632e2904925a5bd226255",
+  "kind": "score",
+  "document_key": "5c7ec9279e02fb991e1c49b60fec3efc",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on rural community development, access to capital, and local economic challenges; its discussion of agricultural costs and the Federal Reserve’s mission does not meaningfully address monetary-policy stance or the rate path.",
+    "key_quotes": []
+  }
+}

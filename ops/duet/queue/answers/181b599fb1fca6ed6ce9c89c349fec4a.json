@@ -1,0 +1,13 @@
+{
+  "id": "181b599fb1fca6ed6ce9c89c349fec4a",
+  "kind": "score",
+  "document_key": "5d5ceea79384af1865fea871d4f39d4b",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "This commencement address focuses on leadership, curiosity, resilience, teamwork and public service; its brief closing observations about inflation and hiring do not meaningfully discuss monetary-policy stance or the rate path.",
+    "key_quotes": []
+  }
+}

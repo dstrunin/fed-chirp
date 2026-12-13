@@ -13,3 +13,7 @@ dist/
 .claude/
 # Local publisher state, kernel lock, summaries and optional logs.
 .publish-state/
+
+# Duet daily run: prompts waiting to be scored are per-run scratch.
+ops/duet/queue/pending/
+ops/duet/queue/retired/

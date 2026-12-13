@@ -1,0 +1,13 @@
+{
+  "id": "c5e5dca5b546bb153e5929d118f7fed7",
+  "kind": "score",
+  "document_key": "2379d192839851fc3727339c0529061a",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These welcome remarks focus on small businesses, the Small Business Credit Survey, access to credit, and AI adoption, without meaningfully discussing monetary-policy stance or the macroeconomic outlook; the brief dual-mandate reference is boilerplate.",
+    "key_quotes": []
+  }
+}

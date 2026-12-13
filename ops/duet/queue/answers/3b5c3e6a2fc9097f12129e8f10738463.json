@@ -1,0 +1,13 @@
+{
+  "id": "3b5c3e6a2fc9097f12129e8f10738463",
+  "kind": "score",
+  "document_key": "1c87c94716010e8cf9d252955cff8e52",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech advocates a transparent monetary-policy communications framework and explains its benefits for transmission, expectations, and accountability, without assessing current economic conditions or prescribing a policy stance or rate path.",
+    "key_quotes": []
+  }
+}

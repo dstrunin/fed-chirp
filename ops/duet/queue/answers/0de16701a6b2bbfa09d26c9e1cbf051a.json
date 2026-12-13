@@ -1,0 +1,13 @@
+{
+  "id": "0de16701a6b2bbfa09d26c9e1cbf051a",
+  "kind": "score",
+  "document_key": "28ec970173d48256a14fc9cc080b75c5",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The remarks address market liquidity, leverage, central clearing of Treasury transactions and technological risks to market functioning, without meaningfully discussing monetary-policy stance, the rate path or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

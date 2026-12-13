@@ -1,0 +1,13 @@
+{
+  "id": "2c0ace737268bc3bb2e950b0ca73163d",
+  "kind": "score",
+  "document_key": "12012af3a9e810b19c07ad5caad328e0",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses recalibration of enhanced supplementary leverage ratio capital requirements and its effects on bank dealer capacity, Treasury market liquidity, and financial resilience, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

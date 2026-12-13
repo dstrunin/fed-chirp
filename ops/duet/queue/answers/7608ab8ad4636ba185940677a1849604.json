@@ -1,0 +1,13 @@
+{
+  "id": "7608ab8ad4636ba185940677a1849604",
+  "kind": "score",
+  "document_key": "9f3423342f9bf36425e21c836b9d6e5c",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on Treasury market functioning, emergency liquidity facilities, and principles for temporary financial-stability interventions, without meaningfully addressing the current monetary-policy stance, rate path, or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "9ab1259a66b9cac614d7390ac91cd6ca",
+  "kind": "score",
+  "document_key": "256c91bc8a46becd7fa1173c2fa816f1",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "These introductory remarks focus on community banking research, interagency partnerships, and Vice Chair Bowman’s supervisory background; the passing reference to the dual mandate does not discuss monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

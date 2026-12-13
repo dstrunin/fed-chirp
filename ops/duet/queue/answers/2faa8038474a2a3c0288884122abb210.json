@@ -1,0 +1,13 @@
+{
+  "id": "2faa8038474a2a3c0288884122abb210",
+  "kind": "score",
+  "document_key": "aec915b525ee2eea663e56425c0ff047",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:11:44+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech is about how the Fed monitors financial stability, including the Financial Stability Report, a new research conference and scenario analysis, with no discussion of the monetary-policy stance, rates or the inflation outlook.",
+    "key_quotes": []
+  }
+}

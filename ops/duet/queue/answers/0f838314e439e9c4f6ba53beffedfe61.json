@@ -1,0 +1,13 @@
+{
+  "id": "0f838314e439e9c4f6ba53beffedfe61",
+  "kind": "score",
+  "document_key": "011f1d1acdfc665fbb8d9f74d682649b",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on tailoring community-bank regulation and supervision, reducing compliance burdens, and supporting responsible banking innovation, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

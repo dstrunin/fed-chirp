@@ -1,0 +1,13 @@
+{
+  "id": "ce4f088292e19272ad87dde6b15e7134",
+  "kind": "score",
+  "document_key": "ce85ecceca9d98fd52c7cb2e9679e1af",
+  "model": "claude-duet",
+  "answered_at": "2026-12-13T15:11:34+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech is about bank supervision reform, lessons from the Silicon Valley Bank failure and supervisory cooperation in the Americas, with no discussion of the monetary-policy stance, rates, inflation or the economic outlook.",
+    "key_quotes": []
+  }
+}

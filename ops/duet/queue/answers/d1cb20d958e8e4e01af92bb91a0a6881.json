@@ -1,0 +1,13 @@
+{
+  "id": "d1cb20d958e8e4e01af92bb91a0a6881",
+  "kind": "score",
+  "document_key": "03361c0f309fef94fcb841d75208b5d6",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech examines AI’s potential effects on inequality, financial inclusion, productivity, and workforce development, without connecting these structural scenarios to monetary-policy stance, interest rates, or a cyclical macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

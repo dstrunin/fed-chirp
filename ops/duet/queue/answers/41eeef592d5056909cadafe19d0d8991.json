@@ -1,0 +1,13 @@
+{
+  "id": "41eeef592d5056909cadafe19d0d8991",
+  "kind": "score",
+  "document_key": "31686dd0673ecf908c2549ed045ace3e",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech focuses on modernizing bank regulatory stress testing, capital requirements, transparency, and supervisory risk analysis, without meaningfully discussing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

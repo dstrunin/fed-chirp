@@ -1,0 +1,13 @@
+{
+  "id": "294e9ca4742b983de583911b924aa5c5",
+  "kind": "score",
+  "document_key": "3b52ecd2f90c34e25e3428c79c16965b",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The remarks focus on housing affordability, supply constraints, construction productivity, and measurement, with general discussion of monetary-policy transmission but no meaningful assessment of the current policy stance, future rate path, or macroeconomic outlook.",
+    "key_quotes": []
+  }
+}

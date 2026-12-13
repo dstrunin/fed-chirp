@@ -1,0 +1,13 @@
+{
+  "id": "b016ced0aa4ac134aec783c20caf752a",
+  "kind": "score",
+  "document_key": "ed759d0b18ec83948267aeb3c1a9348d",
+  "model": "carried-over",
+  "answered_at": "2026-12-13T15:11:16+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "The speech discusses the independent review of Silicon Valley Bank’s failure and reforms to Federal Reserve supervisory processes, accountability, and culture, without meaningfully addressing monetary-policy stance or the macroeconomic outlook.",
+    "key_quotes": []
+  }
+}
