@@ -1,0 +1,14 @@
+{
+  "id": "14084995240f70e85ed19ca47c079107",
+  "kind": "score",
+  "document_key": "dabc0fd2c6ea0d30151b5bf14fffd9af",
+  "model": "claude-duet",
+  "answered_at": "2026-12-15T01:12:47+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "Award acceptance remarks about the history of the Federal Reserve, public trust and central bank independence, with no discussion of the policy stance, rates or the economic outlook.",
+    "key_quotes": []
+  },
+  "body_chars": 6424
+}

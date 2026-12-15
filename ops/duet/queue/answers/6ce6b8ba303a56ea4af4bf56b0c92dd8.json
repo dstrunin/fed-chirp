@@ -1,0 +1,19 @@
+{
+  "id": "6ce6b8ba303a56ea4af4bf56b0c92dd8",
+  "kind": "score",
+  "document_key": "31616f1512952a7ed241f0e17c1eefc2",
+  "model": "claude-duet",
+  "answered_at": "2026-12-15T01:12:47+00:00",
+  "result": {
+    "score": 0.8,
+    "label": "hawkish",
+    "rationale": "Goolsbee says growth and the labor market look steady, so the focus should return to inflation, which stalled near 3% and is not good enough. He questions whether policy is even restrictive and says front-loading rate cuts is not prudent until inflation is clearly heading back to 2%, while still expecting more cuts this year if that progress shows up.",
+    "key_quotes": [
+      "A steady real economy should put the focus back on inflation for near-term monetary policy decisions.",
+      "it is not obvious that our interest rate policy is even restrictive",
+      "front-loading too many rate cuts is not prudent in that circumstance",
+      "I remain optimistic that there can be more rate cuts this year."
+    ]
+  },
+  "body_chars": 13534
+}
