@@ -1,0 +1,17 @@
+# Speakers the watchdog flagged as quiet whose own pages were checked and
+# really have nothing new. One line each: speaker key, date checked, reason.
+# An entry stops applying once a newer item appears or 90 days pass, so the
+# speaker gets checked again.
+
+# SF Fed's own speech list for Daly has nothing after Apr 8, 2026.
+sf_daly 2026-12-15
+# Powell's own speech feed has nothing after May 31, 2026 (Governor since May 22).
+powell 2026-12-15
+# Kashkari's written pieces (/article/) end Jul 31, 2026; his /speeches/ pages
+# are event write-ups without transcripts, skipped on purpose by the parser.
+mpls_kashkari 2026-12-15
+# Atlanta interim president: no speeches in the Atlanta feed (checked Dec 13).
+atlanta_venable 2026-12-15
+# St. Louis: items after Jun 5, 2026 are video-only interviews with no
+# transcript (Aug 20, Oct 8), found in the Dec 13, 2026 check.
+stl_musalem 2026-12-15

@@ -2181,10 +2181,11 @@ table.rxn td.bucket-cell { text-align: center; }
       <h2 class="section__title">How a speech<br/>becomes a <em>number</em>.</h2>
     </div>
     <p class="section__lede">
-      Each document is scored by Hermes against a fixed rubric.
-      The rubric is reused across scans; the only thing that changes is
-      the doc-type header on the user message — speech vs statement vs
-      minutes vs press-conference transcript.
+      Each document is scored by Claude against a fixed rubric, using
+      only the document's own text. The rubric is the same on every scan;
+      only the document type changes: speech, statement, minutes or
+      press-conference transcript. Scores from December 2026 on are by
+      Claude; earlier ones used the same rubric with a different model.
     </p>
   </div>
   <div class="method-grid">
@@ -2196,12 +2197,12 @@ table.rxn td.bucket-cell { text-align: center; }
     <div class="method__card">
       <div class="step">Step 02</div>
       <h4>Score</h4>
-      <p>A −2 (very dovish) to +2 (very hawkish) scale. Prompt caching keeps the rubric warm; doc-type header switches per file.</p>
+      <p>A −2 (very dovish) to +2 (very hawkish) scale. Each score comes with a short rationale and key quotes, and is checked against the expected format before it is stored.</p>
     </div>
     <div class="method__card">
       <div class="step">Step 03</div>
       <h4>Annotate</h4>
-      <p>For each new FOMC statement, a separate Hermes pass produces 3–5 bullet diff notes against the previous statement, naming the specific wording shifts that matter.</p>
+      <p>For each new FOMC statement, a separate Claude pass produces 3–5 bullet diff notes against the previous statement, naming the specific wording shifts that matter.</p>
     </div>
     <div class="method__card">
       <div class="step">Step 04</div>

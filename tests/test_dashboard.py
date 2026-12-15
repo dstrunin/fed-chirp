@@ -63,3 +63,9 @@ def test_footer_coverage_links_point_to_committee(rendered_page):
     for link in rendered_page.select("footer a"):
         if link.get_text(strip=True).startswith(("Board governors", "Regional presidents")):
             assert link["href"] == "#committee"
+
+
+def test_method_section_names_current_scorer():
+    html = dashboard._method_section()
+    assert "Hermes" not in html
+    assert "scored by Claude" in html
