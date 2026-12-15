@@ -681,51 +681,117 @@ class _LargestPSelector(JsIndexParser):
         )
 
 
+# Month words the Chicago Fed uses at the start of a speech's URL slug:
+# full names ("june-25-"), short forms ("jul-14-", "sept-30-") and, now and
+# then, a number ("11-20-").
+_CHICAGO_SLUG_MONTHS = {
+    **_MONTHS,
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8,
+    "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_CHICAGO_SPEECH_HREF_RE = re.compile(
+    r"/publications/speeches/(\d{4})/([^?#\s\"']+)"
+)
+_CHICAGO_SLUG_DATE_RE = re.compile(r"^([a-z]+|\d{1,2})-(\d{1,2})-", re.IGNORECASE)
+
+
+def _chicago_slug_date(year: int, slug: str) -> dt.date | None:
+    """Date from a Chicago speech slug like "sept-30-norc" (year from the
+    path). None when the slug doesn't start with a month and day."""
+    m = _CHICAGO_SLUG_DATE_RE.match(slug)
+    if not m:
+        return None
+    word = m.group(1).lower()
+    month = int(word) if word.isdigit() else _CHICAGO_SLUG_MONTHS.get(word)
+    if not month:
+        return None
+    try:
+        return dt.date(year, month, int(m.group(2)))
+    except ValueError:
+        return None
+
+
 class ChicagoParser(_LargestPSelector):
-    """Chicago renders both index and detail via JS; speech body lives in
-    one of several `div.cfedContent__text` blocks (the largest is the body).
+    """Chicago Fed (Goolsbee).
+
+    Discovery reads Goolsbee's own page (config index_url,
+    /people/g/austan-goolsbee), whose "Speeches" tab lists every speech he
+    has given as president, server-rendered. The homepage, which links only
+    the latest speech and sometimes none, is the fallback (through the
+    browser). The listing has no dates, so the date comes from the URL slug.
+
+    The speech body lives in one of several `div.cfedContent__text` blocks
+    (the largest is the body). Pages are server-rendered, so plain HTTP is
+    tried first. Many Chicago "speeches" are video-only Q&As whose page holds
+    a short blurb; the speech filter rejects those as too short.
     """
     BODY_SELECTOR = "div.cfedContent__text"
-    BODY_NEEDS_JS = True
+    BODY_NEEDS_JS = False
+    BASE_URL = "https://www.chicagofed.org"
+    FALLBACK_INDEX_URL = "https://www.chicagofed.org"
+    # A scan (since=None) looks back this far. The bio page lists every
+    # speech since 2023; older ones are reachable with `backfill --since`.
+    LOOKBACK_DAYS = 365
+
+    def discover(
+        self, speaker: Speaker, since: dt.date | None, *, pw=None
+    ) -> list[SpeechRef]:
+        if since is None:
+            since = dt.date.today() - dt.timedelta(days=self.LOOKBACK_DAYS)
+        sources: list[tuple[str, bool]] = []
+        if speaker.index_url:
+            sources.append((speaker.index_url, False))
+        if self.FALLBACK_INDEX_URL not in {u.rstrip("/") for u, _ in sources}:
+            sources.append((self.FALLBACK_INDEX_URL, True))
+        first_error: Exception | None = None
+        for url, via_browser in sources:
+            try:
+                if via_browser and pw is not None:
+                    html = pw.html(url)
+                else:
+                    html = _http_get(url)
+            except Exception as exc:  # try the next entry point
+                first_error = first_error or exc
+                continue
+            refs = self._parse_index(BeautifulSoup(html, "lxml"), speaker, since)
+            if refs:
+                return refs
+        if first_error is not None:
+            raise first_error
+        return []
 
     def _parse_index(
         self, soup: BeautifulSoup, speaker: Speaker, since: dt.date | None
     ) -> list[SpeechRef]:
+        # On Goolsbee's own page, read only the Speeches tab; elsewhere (the
+        # homepage) any speech link counts.
+        scope = soup.select_one("section#speeches") or soup
         refs: list[SpeechRef] = []
         seen: set[str] = set()
-        for a in soup.find_all("a", href=True):
+        for a in scope.find_all("a", href=True):
             href = a["href"]
-            m = re.search(r"/publications/speeches/(\d{4})/([^?#\s\"']+)", href)
+            m = _CHICAGO_SPEECH_HREF_RE.search(href)
             if not m:
                 continue
             year, slug = int(m.group(1)), m.group(2)
-            # Slug often starts with "<month-name>-<day>-..." so we can pull
-            # the date out of the URL itself.
-            pub = dt.date(year, 1, 1)
-            sm = re.match(
-                r"^(january|february|march|april|may|june|july|august|"
-                r"september|october|november|december)-(\d{1,2})-",
-                slug, re.IGNORECASE,
-            )
-            if sm:
-                month = _MONTHS.get(sm.group(1).lower())
-                day = int(sm.group(2))
-                if month:
-                    try:
-                        pub = dt.date(year, month, day)
-                    except ValueError:
-                        pass
-            if since and pub < since:
+            pub = _chicago_slug_date(year, slug)
+            if pub is None:
+                # Unknown day: keep it if its year is in range, dated Jan 1.
+                if since and year < since.year:
+                    continue
+                pub = dt.date(year, 1, 1)
+            elif since and pub < since:
                 continue
-            url = urljoin("https://www.chicagofed.org", href)
+            url = urljoin(self.BASE_URL, m.group(0))
             if url in seen:
                 continue
             seen.add(url)
-            title = a.get_text(" ", strip=True) or slug
+            title = a.get_text(" ", strip=True) or a.get("title") or slug
             refs.append(SpeechRef(
                 url=url, speaker_key=speaker.key, title=title,
                 pub_date=pub, source="regional_js",
             ))
+        refs.sort(key=lambda r: r.pub_date, reverse=True)
         return refs
 
 

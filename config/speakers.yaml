@@ -190,10 +190,9 @@ speakers:
     region: Chicago
     source: regional_js
     rss: null
-    # Chicago doesn't expose a public speech archive; the homepage links to
-    # the most recent speech. This means coverage is "latest-speech-only";
-    # backfill the rest manually via score-one if needed.
-    index_url: https://www.chicagofed.org
+    # Goolsbee's own page lists all his speeches (Speeches tab, plain HTML).
+    # The parser falls back to the homepage, which links only the latest.
+    index_url: https://www.chicagofed.org/people/g/austan-goolsbee
     aliases: []
     tenure_start: 2023-01-09
 
