@@ -1,0 +1,19 @@
+{
+  "id": "6408352f97fca0d30c63f05b36ed4295",
+  "kind": "score",
+  "document_key": "05acb7b881a0381a25bbc860a1995b9a",
+  "model": "claude-duet",
+  "answered_at": "2026-12-15T23:16:40+00:00",
+  "result": {
+    "score": 1.5,
+    "label": "hawkish",
+    "rationale": "Williams calls inflation much too high with risks tilted to the upside, backs last week's rate hike, and says his outlook assumes some further tightening next year. Anchored expectations and wage growth consistent with 2 percent keep it short of the strongest end of the scale.",
+    "key_quotes": [
+      "Simply put, inflation is much too high.",
+      "its risks are tilted to the upside",
+      "some further tightening of the stance of policy will likely be appropriate next year",
+      "It's imperative that we get inflation back to 2 percent on a sustained basis."
+    ]
+  },
+  "body_chars": 9201
+}

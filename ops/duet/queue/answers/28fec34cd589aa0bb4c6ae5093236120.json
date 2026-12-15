@@ -1,0 +1,14 @@
+{
+  "id": "28fec34cd589aa0bb4c6ae5093236120",
+  "kind": "score",
+  "document_key": "48ffc69783003440872fabc41f39ca36",
+  "model": "claude-duet",
+  "answered_at": "2026-12-15T23:16:34+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "Introductory remarks at an FSB outreach event on principles for regulatory and supervisory modernization; no discussion of the policy stance, rate path or economic outlook.",
+    "key_quotes": []
+  },
+  "body_chars": 8183
+}
