@@ -1433,7 +1433,7 @@ def _method_section() -> str:
     <div class="method__card">
       <div class="step">Step 04</div>
       <h4>Alert</h4>
-      <p>Speeches alert when |score − 90-day mean| ≥ 1.0 or |z| ≥ 1.5. FOMC docs alert at |Δ vs prior| ≥ 0.5. Email digest is dispatched only when something fires.</p>
+      <p>Speeches alert when |score − 90-day mean| ≥ 1.0 or |z| ≥ 1.5. FOMC docs alert at |Δ vs prior| ≥ 0.5. When something fires, the alert goes to the site's maintainer for review.</p>
     </div>
   </div>
 </section>

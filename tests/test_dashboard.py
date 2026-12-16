@@ -69,3 +69,7 @@ def test_method_section_names_current_scorer():
     html = dashboard._method_section()
     assert "Hermes" not in html
     assert "scored by Claude" in html
+
+
+def test_method_section_promises_no_email():
+    assert "Email digest" not in dashboard._method_section()
