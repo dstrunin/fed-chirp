@@ -1,0 +1,19 @@
+{
+  "id": "ebaccd4cdde5a3efd29b2a55fb6f30f3",
+  "kind": "score",
+  "document_key": "0d42e1f0b726d49e75b3623fa4a87365",
+  "model": "claude-duet",
+  "answered_at": "2026-12-16T23:15:40+00:00",
+  "result": {
+    "score": 0.4,
+    "label": "hawkish",
+    "rationale": "Bowman backed last week's quarter-point hike, calls bringing inflation down her priority and says she is more focused on upside risks to inflation. She tempers this by saying the labor market is not tight, expects core inflation to moderate as energy and SI price pressures fade, and warns a more restrictive stance could hit vulnerable SI financing, so the lean toward further tightening is mild.",
+    "key_quotes": [
+      "Bringing inflation down remains my priority.",
+      "I am more focused on upside risks to inflation",
+      "a more restrictive policy stance could raise the potential for further declines in valuations",
+      "I expect core PCE inflation to moderate next year"
+    ]
+  },
+  "body_chars": 15854
+}
