@@ -440,7 +440,7 @@ def _topbar_section() -> str:
     <a href="#method">Method</a>
   </nav>
   <div class="topbar__right">
-    <span class="topbar__status"><span class="pulse-dot"></span>SCAN · 18:30 ET DAILY</span>
+    <span class="topbar__status"><span class="pulse-dot"></span>SCAN · 18:11 ET DAILY</span>
   </div>
   <button class="menubtn" aria-label="Open section menu" type="button">
     <span></span><span></span><span></span>
@@ -1628,7 +1628,7 @@ def _footer_section(now: dt.datetime) -> str:
   </div>
   <div class="footer__bottom">
     <span>© {now.year} FED CHIRP · BUILT FOR ONE READER, USEFUL TO MORE</span>
-    <span>NEXT SCAN · WEEKDAYS 18:30 ET</span>
+    <span>NEXT SCAN · WEEKDAYS 18:11 ET</span>
   </div>
 </footer>
 """
