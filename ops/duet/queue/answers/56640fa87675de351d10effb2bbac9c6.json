@@ -1,0 +1,14 @@
+{
+  "id": "56640fa87675de351d10effb2bbac9c6",
+  "kind": "score",
+  "document_key": "6edaf4ddbb179377eeef7184dd881c6d",
+  "model": "claude-duet",
+  "answered_at": "2026-12-18T23:16:08+00:00",
+  "result": {
+    "score": null,
+    "label": "excluded",
+    "rationale": "Short opening remarks at a Little Rock community banking event about Arkansas economic conditions, community banks and supervisory and capital rule changes, with no discussion of the monetary policy stance or rate path.",
+    "key_quotes": []
+  },
+  "body_chars": 3578
+}
