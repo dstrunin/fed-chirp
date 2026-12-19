@@ -1098,6 +1098,33 @@ def _bucket_label(bp: float) -> str:
 
 # ---------- section: committee divergence ----------
 
+def _pole_labels(snap) -> tuple[str, str, str, str]:
+    """Eyebrow text and colour class for the two poles of the committee strip.
+
+    The poles are simply the highest and lowest 90-day means. When the
+    lowest mean isn't actually dovish (not below the dove threshold) the
+    bottom pole reads "Least hawkish" in the hawk colour instead of
+    "Dove pole"; likewise the top pole reads "Least dovish" when the
+    highest mean isn't above the hawk threshold.
+    """
+    means = {s.speaker_key: s.mean for s in snap.speakers}
+    hawk_mean = means.get(snap.hawk_key)
+    dove_mean = means.get(snap.dove_key)
+
+    hawk_label, hawk_cls = "Hawk pole", "t-hawk"
+    if hawk_mean is not None and hawk_mean <= divergence_analysis.HAWK_THRESHOLD:
+        hawk_label = "Least dovish"
+        hawk_cls = ("t-dove" if hawk_mean < divergence_analysis.DOVE_THRESHOLD
+                    else "t-neutral")
+
+    dove_label, dove_cls = "Dove pole", "t-dove"
+    if dove_mean is not None and dove_mean >= divergence_analysis.DOVE_THRESHOLD:
+        dove_label = "Least hawkish"
+        dove_cls = ("t-hawk" if dove_mean > divergence_analysis.HAWK_THRESHOLD
+                    else "t-neutral")
+    return hawk_label, hawk_cls, dove_label, dove_cls
+
+
 def _committee_section(
     speakers: list[Speaker],
     scores: list[StoredScore],
@@ -1131,6 +1158,7 @@ def _committee_section(
 
     hawk_name, hawk_score, hawk_short = _pole_html(snap.hawk_key, "t-hawk")
     dove_name, dove_score, dove_short = _pole_html(snap.dove_key, "t-dove")
+    hawk_pole_label, hawk_pole_cls, dove_pole_label, dove_pole_cls = _pole_labels(snap)
 
     hawks, neutrals, doves = divergence_analysis.camps(snap)
 
@@ -1192,12 +1220,12 @@ def _committee_section(
       <div class="strip__big">{snap.stdev:.2f}</div>
     </div>
     <div>
-      <div class="eyebrow">Hawk pole · 90d</div>
-      <div class="strip__pole t-hawk">{html.escape(hawk_name)}<br/><span class="strip__poletag">{hawk_score} · {html.escape(hawk_short)}</span></div>
+      <div class="eyebrow">{hawk_pole_label} · 90d</div>
+      <div class="strip__pole {hawk_pole_cls}">{html.escape(hawk_name)}<br/><span class="strip__poletag">{hawk_score} · {html.escape(hawk_short)}</span></div>
     </div>
     <div>
-      <div class="eyebrow">Dove pole · 90d</div>
-      <div class="strip__pole t-dove">{html.escape(dove_name)}<br/><span class="strip__poletag">{dove_score} · {html.escape(dove_short)}</span></div>
+      <div class="eyebrow">{dove_pole_label} · 90d</div>
+      <div class="strip__pole {dove_pole_cls}">{html.escape(dove_name)}<br/><span class="strip__poletag">{dove_score} · {html.escape(dove_short)}</span></div>
     </div>
   </div>
   <div class="camps">
