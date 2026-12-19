@@ -1282,6 +1282,8 @@ table.rxn td.bucket-cell { text-align: center; }
   table.rxn td.rxn__meeting { font-size: 14px; padding-bottom: 8px; }
   table.rxn td.rxn__meeting::before { display: none; }
   table.rxn td.bucket-cell { text-align: left; }
+  /* Mobile cards: skip 0% bucket lines (the desktop table keeps its grid) */
+  table.rxn td.bucket-zero { display: none; }
 
   /* Market path */
   .path__rates {
@@ -1628,56 +1630,56 @@ table.rxn td.bucket-cell { text-align: center; }
           <th class="rxn__meeting">Meeting</th>
           <th class="rxn__th">Implied rate after</th>
           <th class="rxn__th">Δ at meeting</th>
-          <th class="rxn__th">Cut 100 bp</th><th class="rxn__th">Cut 75 bp</th><th class="rxn__th">Cut 50 bp</th><th class="rxn__th">Cut 25 bp</th><th class="rxn__th">Hold</th><th class="rxn__th">Hike 25 bp</th><th class="rxn__th">Hike 50 bp</th><th class="rxn__th">Hike 75 bp</th><th class="rxn__th">Hike 100 bp</th>
+          <th class="rxn__th">Cut 25 bp</th><th class="rxn__th">Hold</th><th class="rxn__th">Hike 25 bp</th>
         </tr></thead>
         <tbody>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-01-27</td>
                   <td data-label="Implied rate after"><strong>4.350%</strong></td>
                   <td data-label="Δ at meeting" class="t-dove">+20.7 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-weak" data-label="Hold">17%</td><td class="bucket-cell bucket-strong" data-label="Hike 25 bp">83%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-weak" data-label="Hold">17%</td><td class="bucket-cell bucket-strong" data-label="Hike 25 bp">83%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-03-17</td>
                   <td data-label="Implied rate after"><strong>4.525%</strong></td>
                   <td data-label="Δ at meeting" class="t-dove">+17.5 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-mod" data-label="Hold">30%</td><td class="bucket-cell bucket-strong" data-label="Hike 25 bp">70%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-mod" data-label="Hold">30%</td><td class="bucket-cell bucket-strong" data-label="Hike 25 bp">70%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-04-28</td>
                   <td data-label="Implied rate after"><strong>4.605%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">+8.0 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">68%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">32%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">68%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">32%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-06-09</td>
                   <td data-label="Implied rate after"><strong>4.693%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">+8.8 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">65%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">35%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">65%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">35%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-07-28</td>
                   <td data-label="Implied rate after"><strong>4.715%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">+2.2 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">91%</td><td class="bucket-cell bucket-weak" data-label="Hike 25 bp">9%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">91%</td><td class="bucket-cell bucket-weak" data-label="Hike 25 bp">9%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-09-15</td>
                   <td data-label="Implied rate after"><strong>4.722%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">+0.7 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">97%</td><td class="bucket-cell bucket-weak" data-label="Hike 25 bp">3%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">97%</td><td class="bucket-cell bucket-weak" data-label="Hike 25 bp">3%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-10-27</td>
                   <td data-label="Implied rate after"><strong>4.665%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">-5.7 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-mod" data-label="Cut 25 bp">23%</td><td class="bucket-cell bucket-strong" data-label="Hold">77%</td><td class="bucket-cell bucket-zero" data-label="Hike 25 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-mod" data-label="Cut 25 bp">23%</td><td class="bucket-cell bucket-strong" data-label="Hold">77%</td><td class="bucket-cell bucket-zero" data-label="Hike 25 bp">0%</td>
                 </tr>
                 <tr>
                   <td data-label="Meeting" class="rxn__meeting">2027-11-17</td>
                   <td data-label="Implied rate after"><strong>4.723%</strong></td>
                   <td data-label="Δ at meeting" class="t-neutral">+5.7 bp</td>
-                  <td class="bucket-cell bucket-zero" data-label="Cut 100 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">77%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">23%</td><td class="bucket-cell bucket-zero" data-label="Hike 50 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 75 bp">0%</td><td class="bucket-cell bucket-zero" data-label="Hike 100 bp">0%</td>
+                  <td class="bucket-cell bucket-zero" data-label="Cut 25 bp">0%</td><td class="bucket-cell bucket-strong" data-label="Hold">77%</td><td class="bucket-cell bucket-mod" data-label="Hike 25 bp">23%</td>
                 </tr></tbody>
       </table>
     </div>

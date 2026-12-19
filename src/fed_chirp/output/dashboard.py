@@ -1017,8 +1017,13 @@ def _market_path_section(
             rows_data.append((mr, p))
             for b in p.buckets:
                 bucket_set.add(b)
-        if rows_data:
-            buckets = sorted(bucket_set)
+        # Drop buckets that show 0% (after rounding) at every meeting, so
+        # the table only lists moves the market actually prices.
+        buckets = [
+            b for b in sorted(bucket_set)
+            if any(round(p.buckets.get(b, 0.0) * 100) > 0 for _, p in rows_data)
+        ]
+        if rows_data and buckets:
             header_cells = "".join(
                 f'<th class="rxn__th">{html.escape(_bucket_label(b))}</th>'
                 for b in buckets
@@ -1032,7 +1037,7 @@ def _market_path_section(
                     cls_strength = (
                         "bucket-strong" if v > 0.5
                         else "bucket-mod" if v > 0.2
-                        else "bucket-weak" if v > 0
+                        else "bucket-weak" if round(v * 100) > 0
                         else "bucket-zero"
                     )
                     cells.append(
@@ -2920,6 +2925,8 @@ table.rxn td.bucket-cell {{ text-align: center; }}
   table.rxn td.rxn__meeting {{ font-size: 14px; padding-bottom: 8px; }}
   table.rxn td.rxn__meeting::before {{ display: none; }}
   table.rxn td.bucket-cell {{ text-align: left; }}
+  /* Mobile cards: skip 0% bucket lines (the desktop table keeps its grid) */
+  table.rxn td.bucket-zero {{ display: none; }}
 
   /* Market path */
   .path__rates {{
