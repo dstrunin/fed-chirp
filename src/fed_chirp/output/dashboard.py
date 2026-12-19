@@ -398,7 +398,6 @@ def render(
     recent_html = _recent_section(speech_scores[:30], speakers_by_key)
     method_html = _method_section()
 
-    cta_html = _cta_section()
     footer_html = _footer_section(now_utc)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -414,7 +413,6 @@ def render(
             recent=recent_html,
             method=method_html,
 
-            cta=cta_html,
             footer=footer_html,
             now_iso=now_utc.isoformat(),
         ),
@@ -1584,22 +1582,6 @@ def _transparency_section(
 """
 
 
-# ---------- section: CTA ----------
-
-def _cta_section() -> str:
-    return """
-<section class="cta">
-  <div>
-    <h2>A public reading of <em>every</em> Federal Reserve voice.</h2>
-    <p>Free, open, and refreshed weekday evenings. No login, no paywall, no newsletter. Bookmark the dashboard and check in when the committee speaks.</p>
-  </div>
-  <div class="cta__actions">
-    <a class="btn cta__btn" href="#fomc">Open the dashboard →</a>
-  </div>
-</section>
-"""
-
-
 # ---------- section: footer ----------
 
 def _footer_section(now: dt.datetime) -> str:
@@ -2349,38 +2331,6 @@ a {{ color: inherit; }}
   margin: 0;
 }}
 
-/* CTA */
-.cta {{
-  background: var(--ink);
-  color: var(--paper);
-  padding: 80px 72px;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 56px;
-  align-items: center;
-}}
-.cta h2 {{
-  font-family: var(--serif);
-  font-size: 64px; line-height: 1;
-  letter-spacing: -0.025em;
-  margin: 0;
-}}
-.cta h2 em {{ color: color-mix(in oklch, var(--paper), var(--hawk-soft) 40%); }}
-.cta p {{
-  color: color-mix(in oklch, var(--paper), transparent 30%);
-  margin: 16px 0 0;
-  max-width: 480px;
-  line-height: 1.5;
-}}
-.cta__actions {{
-  display: flex; gap: 12px;
-  align-items: center; justify-content: flex-end;
-}}
-.cta__btn {{
-  background: var(--paper);
-  color: var(--ink);
-}}
-
 /* footer */
 .footer {{
   padding: 56px 72px 40px;
@@ -2901,14 +2851,6 @@ table.rxn td.bucket-cell {{ text-align: center; }}
   }}
   .method__card h4 {{ font-size: 24px; }}
 
-  .cta {{
-    padding: 56px 20px;
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }}
-  .cta h2 {{ font-size: 38px; }}
-  .cta__actions {{ justify-content: flex-start; }}
-
   .footer {{
     padding: 36px 20px 24px;
     grid-template-columns: 1fr 1fr;
@@ -3022,7 +2964,6 @@ table.rxn td.bucket-cell {{ text-align: center; }}
 {recent}
 {method}
 
-{cta}
 {footer}
 <script>
 (function () {{

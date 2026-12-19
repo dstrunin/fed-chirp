@@ -49,6 +49,14 @@ def test_speakers_section_and_links_are_removed(rendered_page):
     assert not rendered_page.select('a[href="#speakers"]')
 
 
+def test_bottom_open_dashboard_bar_is_removed(rendered_page):
+    assert rendered_page.select_one("section.cta") is None
+    assert "Open the dashboard" not in rendered_page.get_text(" ", strip=True)
+    # Footer still follows the method section.
+    assert rendered_page.select_one("#method") is not None
+    assert rendered_page.select_one("footer") is not None
+
+
 def test_transparency_is_not_rendered_even_with_skips(rendered_page):
     assert rendered_page.select_one("#transparency") is None
     assert "score, and why." not in rendered_page.get_text(" ", strip=True)
