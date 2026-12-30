@@ -1,0 +1,19 @@
+{
+  "id": "1b62d0bb325e9e5e60b94b054c68f409",
+  "kind": "score",
+  "document_key": "d4bb36471fe4f856ca3bab3c13b35adf",
+  "model": "claude-duet",
+  "answered_at": "2026-12-30T23:16:00+00:00",
+  "result": {
+    "score": 1.6,
+    "label": "hawkish",
+    "rationale": "All participants backed a 25 basis point hike to 4 to 4-1/4 percent, and almost all judged further increases likely appropriate, with a couple seeing merit in 50 basis points. Most saw progress on inflation as stalled with risks tilted to the upside, and many worried inflation was becoming entrenched, while growth and labor risks were seen as broadly balanced.",
+    "key_quotes": [
+      "almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate",
+      "Most participants assessed that progress on lowering inflation toward the Committee's 2 percent goal had stalled",
+      "Many participants worried that elevated inflation may be becoming entrenched",
+      "saw some merit in an increase of 50 basis points"
+    ]
+  },
+  "body_chars": 40354
+}
